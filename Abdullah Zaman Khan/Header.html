@@ -7,49 +7,42 @@
   <title>Interio Hub: fade, weight shift and sliding pill header</title>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fraunces:wght@300..700&display=swap"
     rel="stylesheet">
-<link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <style>
     body {
       margin: 0;
       font: 500 15px/1.2 'DM Sans', system-ui, sans-serif
     }
 
-   .site-header nav {
-    flex: 1;
-}
-    /* ===== Header 55: focus fade + weight shift + sliding pill ===== */
+    .site-header nav {
+      flex: 1;
+    }
+
+    /* ===== Header: focus fade + weight shift + sliding pill ===== */
     .site-header {
-      
+      /* display: flex; */
       text-align: center;
       background: #e8dccb;
       color: #3e2c22;
       padding-bottom: 0.2px;
-      /* padding: 1px 2px; */
-      /* border-radius: 20px; */
       margin-top: 15px;
-      /* margin-left: 10px ;
-      margin-right: 10px ; */
       box-shadow: 5px 5px 4px #3e2c22;
     }
 
+    /* position: relative so the pill is measured against the whole header row */
     .site-header .inner {
+      position: relative;
       display: flex;
       align-items: center;
-   
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 16px 30px
-
-     
-}
-    
+    }
 
     .site-header a {
       color: inherit;
       text-decoration: none;
       text-align: center;
-    
     }
 
     .site-header a:focus-visible {
@@ -60,8 +53,7 @@
     .site-header .logo {
       font: 600 34px Times bold, serif;
       letter-spacing: .02em;
-      text-align: center; 
-      
+      text-align: center;
     }
 
     .site-header ul {
@@ -76,15 +68,26 @@
       justify-content: center;
     }
 
-    .site-header li {
+    /* every item that takes part in the effect (nav links, sign in, cart) */
+    .site-header .fx {
       position: relative;
       z-index: 1;
       transition: opacity .5s, filter .5s
     }
 
-    /* focus fade: the other links dim and blur while one is hovered or focused */
-    .site-header ul:hover li:not(:hover),
-    .site-header ul:focus-within li:not(:focus-within) {
+    /* focus fade: everything else dims and blurs while one item is active */
+    .site-header.fx-on .fx:not(.is-active) {
+      opacity: .35;
+      filter: blur(1.5px)
+    }
+
+    /* the search bar only dims (no blur), as before */
+    .site-header.fx-on .search-bar {
+      opacity: .35;
+    }
+
+    /* hovering the search bar dims and blurs all the items */
+    .site-header.search-on .fx {
       opacity: .35;
       filter: blur(1.5px)
     }
@@ -105,13 +108,13 @@
       overflow: hidden
     }
 
-    .site-header li:hover a,
+    .site-header li.is-active a,
     .site-header li a:focus-visible {
       font-weight: 480;
       color: #e8dccb
     }
 
-    /* sliding pill: the dark shape that glides under the active link */
+    /* sliding pill: the dark shape that glides under the active item */
     .site-header .pill {
       position: absolute;
       top: 0;
@@ -121,195 +124,112 @@
       border-radius: 99px;
       background: #8a7059;
       opacity: 0;
+      z-index: 0;
       pointer-events: none;
       transition: transform .4s cubic-bezier(.5, 0, .2, 1), width .4s cubic-bezier(.5, 0, .2, 1), height .4s, opacity .3s
     }
 
-/* .header-actions
-{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  ;
-} */
+    /* ===== SEARCH ===== */
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background: #f5f2ee;
+      border: 1.5px solid transparent;
+      border-radius: 50px;
+      padding: 4px 6px 4px 18px;
+      width: 260px;
+      transition: width 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, opacity .5s;
+    }
 
-.search-bar {
-  display: flex;
-  align-items: center;
-  background: #f5f2ee;
-  border: 1.5px solid transparent;
-  border-radius: 50px;
-  padding: 4px 6px 4px 18px;
-  width: 260px;
-  transition: width 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
+    .search-bar:focus-within {
+      width: 320px;
+      border-color: #c8a27a;
+      box-shadow: 0 4px 14px rgba(200, 162, 122, 0.25);
+    }
 
-.search-bar:focus-within {
-  width: 320px;
-  border-color: #c8a27a;
-  box-shadow: 0 4px 14px rgba(200, 162, 122, 0.25);
-}
+    .search-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 14px;
+      color: #333;
+    }
 
-.search-bar input {
-  flex: 1;
-  border: none;
-  outline: none;
-  background: transparent;
-  font-size: 14px;
-  color: #333;
-}
+    .search-bar button {
+      border: none;
+      background: #c8a27a;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
 
-.search-bar button {
-  border: none;
-  background: #c8a27a;
-  color: #fff;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: transform 0.2s ease, background 0.2s ease;
-}
+    .search-bar button:hover {
+      background: #b38b63;
+      transform: scale(1.08);
+    }
 
-.search-bar button:hover {
-  background: #b38b63;
-  transform: scale(1.08);
-}
+    /* ===== SEARCH + SIGN IN + CART GROUP ===== */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-direction: row;
+      gap: 15px;
+      flex-shrink: 0;
+    }
 
-/* ===== SEARCH + SIGN IN GROUP ===== */
+    /* ===== SIGN IN + CART ICONS (same shape, so one pill fits both) ===== */
+    #signin-logo,
+    #cart {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+    }
 
-.header-actions {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex-direction: row;
-    gap: 15px;
-    flex-shrink: 0;
-}
+    #signin-logo a,
+    #cart a {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      transition: color .35s, transform .35s;
+    }
 
-/* ===== SIGN IN ICON ===== */
+    /* "weight shift" for icons: outline user icon turns solid, cart grows a little */
+    #signin-logo i {
+      font-weight: 400;
+    }
 
-#signin-logo {
-  border-radius: 50%;
-    width: 56px;
-    height: 52px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    
-}
+    #signin-logo.is-active i {
+      font-weight: 900;
+    }
 
-#signin-logo a {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-}
-
-/* ===== SIGN IN HOVER EFFECT ===== */
-
-#signin-logo {
-    position: relative;
-    overflow: hidden;
-    transition: background .35s, color .35s;
-}
-
-#signin-logo:hover {
-    background: #8a7059;
-    color: #e8dccb;
-}
-
-#signin-logo a {
-    position: relative;
-    z-index: 2;
-    transition: color .35s, transform .35s;
-}
-
-#signin-logo:hover a {
-    color: #e8dccb;
-    transform: scale(1.1);
-}
-/* -------------------------------------------------------------------------------------------------- */
-.site-header:has(#signin-logo:hover) #nav li,
-.site-header:has(#signin-logo a:focus-visible) #nav li {
-  opacity: .35;
-  filter: blur(1.5px);
-}
-
-.site-header:has(#nav li:hover) #signin-logo,
-.site-header:has(#nav a:focus-visible) #signin-logo {
-  opacity: .35;
-}
-
-
-.site-header:has(.search-bar:hover) #nav li,
-.site-header:has(.search-bar a:focus-visible) #nav li {
-  opacity: .35;
-  filter: blur(1.5px);
-}
-.site-header:has(.search-bar:hover) #signin-logo,
-.site-header:has(.search-bar a:focus-visible) #signin-logo {
-  opacity: .35;
-  filter: blur(1.5px);
-}
-.site-header:has(#nav li:hover) .search-bar,
-.site-header:has(#nav a:focus-visible) .search-bar {
-  opacity: .35;
-}
-
-
-
+    #signin-logo.is-active a,
+    #cart.is-active a,
+    #signin-logo a:focus-visible,
+    #cart a:focus-visible {
+      color: #e8dccb;
+      transform: scale(1.1);
+    }
   </style>
 </head>
 
 <body>
 
-
-<header class="site-header">
+  <header class="site-header">
     <div class="inner">
 
-        <a class="logo" href="#">Interio Hub</a>
-
-        <nav aria-label="Main">
-            <ul id="nav">
-                <li><a href="#" data-t="Projects">Projects</a></li>
-                <li><a href="#" data-t="Services">Services</a></li>
-                <li><a href="#" data-t="Studio">Studio</a></li>
-                <li><a href="#" data-t="Journal">Journal</a></li>
-                <li><a href="#" data-t="Contact">Contact</a></li>
-            </ul>
-        </nav>
-
-        <div class="header-actions">
-
-            <form class="search-bar" onsubmit="return false;">
-                <input type="text"
-                    placeholder="Search designs, rooms, styles...">
-
-                <button type="submit">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                </button>
-            </form>
-
-            <div id="signin-logo">
-    <a href="#" aria-label="Sign in"><i class="fa-regular fa-user"></i></a>
-</div>
-
-        </div>
-
-    </div>
-</header>
-
-
-<!-- before edit on the header -->
-
-  <!-- <header class="site-header">
-    <div class="inner">
       <a class="logo" href="#">Interio Hub</a>
+
       <nav aria-label="Main">
         <ul id="nav">
           <li><a href="#" data-t="Projects">Projects</a></li>
@@ -317,42 +237,86 @@
           <li><a href="#" data-t="Studio">Studio</a></li>
           <li><a href="#" data-t="Journal">Journal</a></li>
           <li><a href="#" data-t="Contact">Contact</a></li>
-
-          <li id="signin-logo">
-            <a href=""><i class="fa-solid fa-user"></i></a>
-          </li>
         </ul>
-                  <form class="search-bar" onsubmit="return false;">
-  <input type="text" placeholder="Search designs, rooms, styles..." aria-label="Search">
-  <button type="submit" aria-label="Search">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="11" cy="11" r="7"></circle>
-      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-    </svg>
-  </button>
-</form>
       </nav>
-      </b></span>
+
+      <div class="header-actions">
+
+        <form class="search-bar" onsubmit="return false;">
+          <input type="text" placeholder="Search designs, rooms, styles..." aria-label="Search">
+          <button type="submit" aria-label="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </form>
+
+        <div id="signin-logo">
+          <a href="#" aria-label="Sign in"><i class="fa-regular fa-user"></i></a>
+        </div>
+
+        <div id="cart">
+          <a href="#" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i></a>
+        </div>
+      </div>
+
     </div>
-  </header> -->
+  </header>
 
   <script>
-    /* moves the pill under the hovered or focused link */
-    const nav = document.getElementById('nav');
+    /* one pill + one fade shared by the nav links, sign in and cart */
+    const header = document.querySelector('.site-header');
+    const inner = header.querySelector('.inner');
+    const search = header.querySelector('.search-bar');
+    const items = [...header.querySelectorAll('#nav li, #signin-logo, #cart')];
+
     const pill = document.createElement('i');
     pill.className = 'pill';
-    nav.prepend(pill);
-    const moveTo = li => {
-      pill.style.width = li.offsetWidth + 'px';
-      pill.style.height = li.offsetHeight + 'px';
-      pill.style.transform = 'translate(' + li.offsetLeft + 'px,' + li.offsetTop + 'px)';
+    inner.prepend(pill);
+
+    items.forEach(el => el.classList.add('fx'));
+
+    const moveTo = el => {
+      const r = el.getBoundingClientRect();
+      const b = inner.getBoundingClientRect();
+      /* if the pill is hidden, jump straight to the item instead of sliding in from the corner */
+      if (pill.style.opacity !== '1') {
+        pill.style.transition = 'none';
+        place(r, b);
+        pill.offsetWidth; /* force reflow */
+        pill.style.transition = '';
+      } else {
+        place(r, b);
+      }
       pill.style.opacity = 1;
     };
-    nav.addEventListener('mouseover', e => { const li = e.target.closest('li'); if (li) moveTo(li); });
-    nav.addEventListener('focusin', e => { const li = e.target.closest('li'); if (li) moveTo(li); });
-    nav.addEventListener('mouseleave', () => pill.style.opacity = 0);
-    nav.addEventListener('focusout', () => pill.style.opacity = 0);
+    const place = (r, b) => {
+      pill.style.width = r.width + 'px';
+      pill.style.height = r.height + 'px';
+      pill.style.transform = 'translate(' + (r.left - b.left) + 'px,' + (r.top - b.top) + 'px)';
+    };
+
+    const activate = el => {
+      items.forEach(i => i.classList.toggle('is-active', i === el));
+      header.classList.add('fx-on');
+      moveTo(el);
+    };
+    const clear = () => {
+      items.forEach(i => i.classList.remove('is-active'));
+      header.classList.remove('fx-on');
+      pill.style.opacity = 0;
+    };
+
+    items.forEach(el => {
+      el.addEventListener('mouseenter', () => activate(el));
+      el.addEventListener('focusin', () => activate(el));
+    });
+    inner.addEventListener('mouseleave', clear);
+    inner.addEventListener('focusout', e => {
+      if (!inner.contains(e.relatedTarget)) clear();
+    });
+
+    /* search bar: no pill, it just dims and blurs the items while hovered */
+    search.addEventListener('mouseenter', () => { clear(); header.classList.add('search-on'); });
+    search.addEventListener('mouseleave', () => header.classList.remove('search-on'));
   </script>
 </body>
 

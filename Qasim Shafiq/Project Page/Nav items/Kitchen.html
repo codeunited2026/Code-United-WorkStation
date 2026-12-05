@@ -7,33 +7,111 @@
      <link rel="stylesheet" href="../style.css"> 
     <!-- Google Fonts for elegant typography -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap"
+        rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fraunces:wght@300..700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 <body>
     <!-- ===== NAVBAR ===== -->
-<header class="site-header">
-  <b><span>
+ <header class="site-header">
     <div class="inner">
 
-        <a class="logo" href="Home.html">
-            <b>Interio<span> Hub</span></b>
-        </a>
+      <a class="logo" href="#"> Interio Hub</a>
 
-        <nav aria-label="Main Navigation">
+      <nav aria-label="Main">
+        <ul id="nav">
+          <li><a href="#" data-t="Projects">Projects</a></li>
+          <li><a href="#" data-t="Services">Services</a></li>
+          <li><a href="#" data-t="Studio">Studio</a></li>
+          <li><a href="#" data-t="Journal">Journal</a></li>
+          <li><a href="#" data-t="Contact">Contact</a></li>
+        </ul>
+      </nav>
 
-            <ul>
-                <li><a href="../../Rayyansiddiqui/Home.html">Home</a></li>
-                <li><a href="../../Rayyansiddiqui/Product.html">Products</a></li>
-                <li><a href="../Services Page/services.html">Services</a></li>
-                <li><a href="../../Rayyansiddiqui/Aboutus.html">About Us</a></li>
-                <li><a href="../../Rayyansiddiqui/contact.html">Contact</a></li>
-            </ul>
+      <div class="header-actions">
 
-        </nav>
+        <form class="search-bar" onsubmit="return false;">
+          <input type="text" placeholder="Search designs, rooms, styles..." aria-label="Search">
+          <button type="submit" aria-label="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </form>
+
+        <div id="signin-logo">
+          <a href="#" aria-label="Sign in"><i class="fa-regular fa-user"></i></a>
+        </div>
+
+        <div id="cart">
+          <a href="#" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i></a>
+        </div>
+      </div>
 
     </div>
-</span></b>
-</header>
+  </header>
+
+  <script>
+    /* one pill + one fade shared by the nav links, sign in and cart */
+    const header = document.querySelector('.site-header');
+    const inner = header.querySelector('.inner');
+    const search = header.querySelector('.search-bar');
+    const items = [...header.querySelectorAll('#nav li, #signin-logo, #cart')];
+
+    const pill = document.createElement('i');
+    pill.className = 'pill';
+    inner.prepend(pill);
+
+    items.forEach(el => el.classList.add('fx'));
+
+    const moveTo = el => {
+      const r = el.getBoundingClientRect();
+      const b = inner.getBoundingClientRect();
+      /* if the pill is hidden, jump straight to the item instead of sliding in from the corner */
+      if (pill.style.opacity !== '1') {
+        pill.style.transition = 'none';
+        place(r, b);
+        pill.offsetWidth; /* force reflow */
+        pill.style.transition = '';
+      } else {
+        place(r, b);
+      }
+      pill.style.opacity = 1;
+    };
+    const place = (r, b) => {
+      pill.style.width = r.width + 'px';
+      pill.style.height = r.height + 'px';
+      pill.style.transform = 'translate(' + (r.left - b.left) + 'px,' + (r.top - b.top) + 'px)';
+    };
+
+    const activate = el => {
+      items.forEach(i => i.classList.toggle('is-active', i === el));
+      header.classList.add('fx-on');
+      moveTo(el);
+    };
+    const clear = () => {
+      items.forEach(i => i.classList.remove('is-active'));
+      header.classList.remove('fx-on');
+      pill.style.opacity = 0;
+    };
+
+    items.forEach(el => {
+      el.addEventListener('mouseenter', () => activate(el));
+      el.addEventListener('focusin', () => activate(el));
+    });
+    inner.addEventListener('mouseleave', clear);
+    inner.addEventListener('focusout', e => {
+      if (!inner.contains(e.relatedTarget)) clear();
+    });
+
+    /* search bar: no pill, it just dims and blurs the items while hovered */
+    search.addEventListener('mouseenter', () => { clear(); header.classList.add('search-on'); });
+    search.addEventListener('mouseleave', () => header.classList.remove('search-on'));
+  </script>
+
+                                         <!-- Hero Section -->
+   
 
     <!-- Navigation (Optional - just for design context) -->
     <!-- <nav class="navbar">

@@ -7,7 +7,7 @@
 
 body {
     font-family: 'Montserrat', sans-serif;
-    background-color: #f9f9f9;
+    background-color: #fceee2;
     color: #333;
 }
 
@@ -116,7 +116,7 @@ body {
     .site-header li.is-active a,
     .site-header li a:focus-visible {
       font-weight: 480;
-      color: #e8dccb
+      color: #e8dccb;
     }
 
     /* sliding pill: the dark shape that glides under the active item */
@@ -296,126 +296,112 @@ body {
 }
 
 /* --- Filter Section --- */
+/* --- Filter Section (same look + behavior as the header nav) --- */
 .filter-section {
-    position: relative;
-    /* 🌟 ADD THIS LINE HERE */
+    position: relative;               /* the pill is measured against this */
     display: flex;
     justify-content: center;
-    gap: 15px;
-    padding: 20px 20px;
     flex-wrap: wrap;
-    text-decoration: none;
-    background-color: #333;
-    margin-top: 20px;
-    margin-bottom: 20px;
-    cursor: auto;
+    gap: 6px;
+    padding: 10px 20px;
+    margin: 20px 5px;                 /* same 5px side margin as the header */
+    background: #e8dccb;
+    color: #3e2c22;
+    border-radius: 10px;
+    box-shadow: 5px 5px 4px #3e2c22;  /* remove this line if it feels too heavy */
 }
 
-
-
-
-.filter-btn a {
-    text-decoration: none;
-    color: wheat;
-}
-
-.filter-btn {
-    background: transparent;
-    border: none;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    cursor: pointer;
-    color: #888;
-    padding: 5px 10px;
-    transition: all 0.3s ease;
+/* every filter item takes part in the effect */
+.filter-section .filter-btn {
     position: relative;
+    z-index: 1;
+    display: inline-grid;             /* lets the hidden bold copy hold the width */
+    padding: 9px 13px;
+    background: transparent;
+    border: 0;
+    border-radius: 99px;
+    font: 300 19px Fraunces, serif;
+    letter-spacing: normal;
+    text-transform: none;             /* header isn't uppercase; delete this line + the one above to restore the old caps look */
+    color: #3e2c22;
+    text-decoration: none;
+    cursor: pointer;
+    transition: font-weight .5s, color .35s, opacity .5s, filter .5s;
+}
+
+.filter-section .filter-btn a {
+    color: inherit;
+    font: inherit;
     text-decoration: none;
 }
 
-.filter-btn:hover {
-    color: wheat;
+/* weight shift: invisible bold copy so nothing jumps */
+.filter-section .filter-btn::after {
+    content: attr(data-t);
     font-weight: 600;
-    text-decoration: none;
-    background-color: #1a1a1a;
-    border-top-left-radius: 20px;
-    border-bottom-right-radius: 20px;
-    box-shadow: 0px 3px 25px #1a1a1a;
+    height: 0;
+    visibility: hidden;
+    overflow: hidden;
 }
 
-.filter-btn.active,
-.Kitchen,
-.residential,
-.commercial,
-.bedroom {
-    color: wheat;
-    font-weight: 600;
-    text-decoration: none;
-    background-color: #1a1a1a;
-    border-top-left-radius: 20px;
-    border-bottom-right-radius: 20px;
+/* active item: heavier weight + beige text on the pill */
+.filter-section .filter-btn.is-active,
+.filter-section .filter-btn:focus-visible {
+    font-weight: 480;
+    color: #e8dccb;
 }
 
+.filter-section .filter-btn:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
 
-.filter-btn.active::after {
-    content: '';
+/* focus fade: everything else dims and blurs while one item is active */
+.filter-section.fx-on .filter-btn:not(.is-active) {
+    opacity: .35;
+    filter: blur(1.5px);
+}
+
+/* sliding pill */
+.filter-section .f-pill {
     position: absolute;
-    bottom: -5px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 30px;
-    height: 2px;
-    background-color: #a67c52;
-    text-decoration: none;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-radius: 99px;
+    background: #8a7059;
+    opacity: 0;
+    z-index: 0;
+    pointer-events: none;
+    transition: transform .4s cubic-bezier(.5, 0, .2, 1), width .4s cubic-bezier(.5, 0, .2, 1), height .4s, opacity .3s;
 }
 
-.filter-btn.bedroom::after {
-    content: '';
-    position: absolute;
-    bottom: -5px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 70px;
-    height: 2px;
-    background-color: #a67c52;
-    text-decoration: none;
+.filter-section .f-pill.no-anim {
+    transition: none;
+}
+/* color + weight on hover/focus/active, works even without JS */
+.filter-section .filter-btn:hover,
+.filter-section .filter-btn:hover a,
+.filter-section .filter-btn.is-active,
+.filter-section .filter-btn.is-active a,
+.filter-section .filter-btn:focus-visible,
+.filter-section .filter-btn:focus-visible a {
+    color: #e8dccb !important;
+    font-weight: 480;
 }
 
-.filter-btn.Kitchen::after {
-    content: '';
-    position: absolute;
-    bottom: -5px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 70px;
-    height: 2px;
-    background-color: #a67c52;
-    text-decoration: none;
+/* fallback background only while the JS pill isn't running,
+   otherwise beige text would sit on a beige bar */
+.filter-section:not(.js-ready) .filter-btn:hover,
+.filter-section:not(.js-ready) .filter-btn.active {
+    background: #8a7059;
 }
 
-.filter-btn.residential::after {
-    content: '';
-    position: absolute;
-    bottom: -5px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 70px;
-    height: 2px;
-    background-color: #a67c52;
-    text-decoration: none;
-}
-
-.filter-btn.commercial::after {
-    content: '';
-    position: absolute;
-    bottom: -5px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 70px;
-    height: 2px;
-    background-color: #a67c52;
-    text-decoration: none;
+/* dim the others whenever the bar is hovered (CSS-only version of the fade) */
+.filter-section:hover .filter-btn:not(:hover):not(.is-active) {
+    opacity: .35;
+    filter: blur(1.5px);
 }
 
 
@@ -517,7 +503,7 @@ body {
 
 /* --- Call to Action --- */
 .cta-section {
-    background-color: #1a1a1a;
+    background-color: #443d35;
     color: #fff;
     text-align: center;
     padding: 80px 20px;
@@ -986,7 +972,7 @@ a {
 }
 
 .cta {
-    background: var(--bar);
+    background: #E8DCCB;
     color: #fff;
     text-align: center;
     padding: 44px 5%;
@@ -996,7 +982,7 @@ a {
 .cta a {
     display: inline-block;
     margin-top: 14px;
-    background: var(--gold);
+    background: #8a7059;
     color: #222;
     padding: 11px 28px;
     border-radius: 4px;
@@ -1342,187 +1328,247 @@ body:has(.modal:target) {
     text-transform: uppercase
 }
 
-/* ===== FOOTER ===== */
-.edge {
-    border: 0;
-    height: 3px;
-    background: var(--pink);
+/* ===== PALETTE ===== */
+:root {
+  --bg: #E8DCCB;
+  --card: #F4ECDF;
+  --text: #3E2C22;
+  --text-2: #8A7059;
+  --border: #D3C2AB;
+  --cta: #7A5239;
+  --accent: #8a7059;
 }
 
+body {
+  margin: 0;
+  font: 400 16px/1.6 'DM Sans', system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.logo {
+  font: 400 38px Fraunces, serif;
+  letter-spacing: .04em;
+}
+
+/* ===== Footer ===== */
+/* ===== FOOTER (scoped, uses the site's own colors) ===== */
 .site-footer {
-    background: var(--brown);
-    color: var(--white);
-    padding: 55px 24px 25px;
+  --f-dark: #3e2c22;   /* header text brown */
+  --f-beige: #e8dccb;  /* header background */
+  --f-mid: #8a7059;    /* nav pill / filter hover */
+  --f-tan: #c8a27a;    /* search button */
+  --f-tan-dk: #b38b63; /* search button hover */
+
+  background: var(--f-dark);
+  color: var(--f-beige);
+  font-family: 'Montserrat', sans-serif;
+  padding: 56px 24px 28px;
+  margin: 40px 5px 0;              /* mirrors the header's 5px side margin */
+  border-radius: 10px 10px 0 0;    /* mirrors the header's rounded corners */
+  border-top: 3px solid var(--f-tan);
+}
+
+.site-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-footer a:focus-visible {
+  outline: 2px solid var(--f-tan);
+  outline-offset: 3px;
+}
+
+.site-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .site-footer .wrap {
-    max-width: 100%;
-    margin: auto;
+  max-width: 1500px;
+  margin: auto;
 }
 
-.cta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px 40px;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 40px;
-    border-bottom: 1px solid #ffffff33;
+.site-footer .logo {
+  font: 600 34px Fraunces, serif;
+  letter-spacing: .02em;
 }
 
-.cta h2 {
-    max-width: 620px;
-    font-family: 'Fraunces', serif;
-    font-size: clamp(28px, 4.5vw, 44px);
-    line-height: 1.2;
-    color: var(--white);
+/* top divider line (if you still use <hr class="edge">) */
+.edge {
+  border: 0;
+  height: 3px;
+  margin: 0;
+  background: #c8a27a;
 }
 
-.cta h2 em {
-    color: var(--pink);
+/* wavy underline on hover */
+.site-footer .wave-link {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 7px;
+}
+
+.site-footer .wave-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 8px;
+  width: 0;
+  transition: width .45s;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 4Q6 0 12 4T24 4' fill='none' stroke='%23c8a27a' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x;
+}
+
+.site-footer .wave-link:hover::after,
+.site-footer .wave-link:focus-visible::after {
+  width: 100%;
+}
+
+/* call-to-action row */
+.site-footer .cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 44px;
+  margin: 0;
+  background: none;
+  text-align: left;
+  border-bottom: 1px solid rgba(232, 220, 203, .2);
+}
+
+.site-footer .cta h2 {
+  margin: 0;
+  max-width: 620px;
+  font: 400 clamp(28px, 4.5vw, 44px)/1.15 Fraunces, serif;
+  text-align: left;
+  color: var(--f-beige);
+}
+
+.site-footer .cta h2 em {
+  color: var(--f-tan);
 }
 
 .site-footer .btn {
-    background: var(--pink);
-    color: var(--brown);
-    border-radius: 30px;
+  display: inline-block;
+  background: var(--f-mid);
+  color: var(--f-beige);
+  padding: 14px 26px;
+  border-radius: 99px;
+  font-weight: 500;
+  transition: .3s;
 }
 
 .site-footer .btn:hover {
-    background: var(--rose);
+  background: var(--f-tan);
+  color: var(--f-dark);
+  transform: translateY(-2px);
 }
 
-.cols {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 36px;
-    padding: 45px 0;
+/* link columns */
+.site-footer .cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 36px;
+  padding: 44px 0;
 }
 
-.cols h3 {
-    color: var(--pink);
-    margin-bottom: 14px;
-    font-family: 'Fraunces', serif;
-    font-size: 20px;
+.site-footer .cols h3 {
+  margin: 0 0 14px;
+  font: 400 20px Fraunces, serif;
+  text-align: left;
+  color: var(--f-tan);
 }
 
-.cols p {
-    max-width: 300px;
-    opacity: 0.9;
+.site-footer .cols p {
+  margin: 0;
+  max-width: 300px;
+  opacity: .85;
 }
 
-.cols ul {
-    list-style: none;
+.site-footer .cols li {
+  margin-bottom: 8px;
 }
 
-.cols li {
-    margin-bottom: 10px;
+/* newsletter */
+.site-footer .news form {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
 }
 
-.cols a {
-    color: var(--white);
-    transition: 0.3s;
+.site-footer .news input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  border-radius: 99px;
+  border: 1.5px solid var(--f-mid);
+  background: transparent;
+  color: var(--f-beige);
+  font: inherit;
+  transition: border-color .3s, box-shadow .3s;
 }
 
-.cols a:hover {
-    color: var(--pink);
+.site-footer .news input::placeholder {
+  color: var(--f-beige);
+  opacity: .55;
 }
 
-/* ===== NEWSLETTER ===== */
-.news form {
-    display: flex;
-    gap: 8px;
-    margin-top: 14px;
+.site-footer .news input:focus {
+  outline: none;
+  border-color: var(--f-tan);
+  box-shadow: 0 4px 14px rgba(200, 162, 122, .25);
 }
 
-.news input {
-    flex: 1;
-    min-width: 0;
-    padding: 12px 16px;
-    border-radius: 25px;
-    border: 1px solid var(--pink);
-    background: transparent;
-    color: var(--white);
-    outline: none;
+.site-footer .news button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--f-tan);
+  color: var(--f-dark);
+  font: 600 15px 'Montserrat', sans-serif;
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease;
 }
 
-.news input::placeholder {
-    color: #ffffffaa;
+.site-footer .news button:hover {
+  background: var(--f-tan-dk);
+  transform: scale(1.06);
 }
 
-.news button {
-    padding: 12px 18px;
-    border: 0;
-    border-radius: 25px;
-    background: var(--pink);
-    color: var(--brown);
-    cursor: pointer;
-    font-weight: bold;
+/* bottom bar */
+.site-footer .bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  justify-content: space-between;
+  padding-top: 22px;
+  border-top: 1px solid rgba(232, 220, 203, .2);
+  font-size: 14px;
+  color: var(--f-beige);
+  opacity: .8;
 }
 
-.news button:hover {
-    background: var(--rose);
-}
-
-/* ===== BOTTOM FOOTER ===== */
-.bottom {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 24px;
-    justify-content: space-between;
-    padding-top: 22px;
-    border-top: 1px solid #ffffff33;
-    font-size: 14px;
-}
-
-.bottom ul {
-    display: flex;
-    gap: 20px;
-    list-style: none;
-}
-
-.bottom a {
-    color: var(--white);
-}
-
-.bottom a:hover {
-    color: var(--pink);
-}
-
-/* ===== RESPONSIVE DESIGN ===== */
-@media (max-width: 768px) {
-
-    .about,
-    .features {
-        flex-direction: column;
-    }
-
-    .about {
-        padding: 45px 6%;
-    }
-
-    .about-text h1 {
-        font-size: 32px;
-    }
-
-    .about-image img {
-        height: 300px;
-    }
-
-    .site-header ul {
-        gap: 15px;
-    }
-
-    .feature-box {
-        width: 100%;
-    }
-
-    .cta {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .bottom {
-        flex-direction: column;
-    }
+.site-footer .bottom ul {
+  display: flex;
+  gap: 20px;
 }

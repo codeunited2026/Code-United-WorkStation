@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Products - Interio Hub</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Fraunces:wght@300;400;480;600&display=swap" rel="stylesheet">
 <style>
 :root {
   --brown: #4B3528;
@@ -16,31 +19,129 @@
   --text: #333333;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: Arial, Helvetica, sans-serif; background: var(--cream); color: var(--text); line-height: 1.6; }
+body { font: 500 15px/1.6 'DM Sans', Arial, Helvetica, sans-serif; background: var(--cream); color: var(--text); }
 a { text-decoration: none; }
 
 /* ===== NAVBAR ===== */
-.site-header { background: #4e3c3a; color: #dddddd; padding: 36px 24px; }
-.site-header .inner { display: flex; flex-direction: column; align-items: center; gap: 18px; }
-.site-header .logo { font: 400 38px Fraunces, serif; letter-spacing: .04em; color: inherit; }
-.site-header ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 30px; }
-.site-header li { position: relative; }
-.site-header li a { position: relative; display: block; padding-bottom: 9px; color: inherit; }
-.site-header li a::after {
-  content: ""; position: absolute; left: 0; bottom: 0; height: 8px; width: 0; transition: width .45s;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 4Q6 0 12 4T24 4' fill='none' stroke='%233a1c2a' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x;
+.site-header {
+  border-radius: 10px;
+  text-align: center;
+  background: #e8dccb;
+  color: #3e2c22;
+  padding-bottom: 0.2px;
+  margin: 15px 5px 0;
+  box-shadow: 5px 5px 4px #3e2c22;
 }
-.site-header li a:hover::after { width: 100%; }
+.site-header nav { flex: 1; }
+
+.site-header .inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+.site-header a { color: inherit; text-decoration: none; text-align: center; }
+.site-header a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.site-header .logo {
+  font: 600 34px 'Times New Roman', Times, serif;
+  letter-spacing: .02em;
+  text-align: center;
+  padding-left: 12px;
+}
+
+.site-header ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+  position: relative;
+  text-align: center;
+  justify-content: center;
+}
+
+/* every item that takes part in the effect */
+.site-header .fx { position: relative; z-index: 1; transition: opacity .5s, filter .5s; }
+.site-header.fx-on .fx:not(.is-active) { opacity: .35; filter: blur(1.5px); }
+.site-header.fx-on .search-bar { opacity: .35; }
+.site-header.search-on .fx { opacity: .35; filter: blur(1.5px); }
+
+/* weight shift */
+.site-header li a {
+  display: inline-grid;
+  padding: 8px 11px;
+  white-space: nowrap;
+  font: 300 17px Fraunces, serif;
+  transition: font-weight .5s, color .35s;
+}
+.site-header li a::after {
+  content: attr(data-t);
+  font-weight: 600;
+  height: 0;
+  visibility: hidden;
+  overflow: hidden;
+}
+.site-header li.is-active > a,
+.site-header li > a:focus-visible {
+  font-weight: 480;
+  color: #e8dccb;
+}
+
+/* sliding pill */
+.site-header .pill {
+  position: absolute; top: 0; left: 0; width: 0; height: 0;
+  border-radius: 99px; background: #8a7059;
+  opacity: 0; z-index: 0; pointer-events: none;
+  transition: transform .4s cubic-bezier(.5,0,.2,1), width .4s cubic-bezier(.5,0,.2,1), height .4s, opacity .3s;
+}
+
+/* ===== SEARCH ===== */
+.search-bar {
+  display: flex; align-items: center;
+  background: #f5f2ee; border: 1.5px solid transparent; border-radius: 50px;
+  padding: 3px 5px 3px 16px; width: 210px; flex-shrink: 0;
+  transition: width .3s ease, border-color .3s ease, box-shadow .3s ease, opacity .5s;
+}
+.search-bar:focus-within { width: 250px; border-color: #c8a27a; box-shadow: 0 4px 14px rgba(200,162,122,.25); }
+.search-bar input { flex: 1 1 auto; min-width: 0; width: 100%; border: none; outline: none; background: transparent; font-size: 14px; color: #333; }
+.search-bar button {
+  border: none; background: #c8a27a; color: #fff; width: 34px; height: 34px; min-width: 34px; flex: 0 0 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: transform .2s ease, background .2s ease;
+}
+.search-bar button:hover { background: #b38b63; transform: scale(1.08); }
+
+/* ===== SEARCH + SIGN IN + CART GROUP ===== */
+.header-actions { display: flex; align-items: center; justify-content: flex-end; flex-direction: row; gap: 8px; flex-shrink: 0; padding-right: 12px; }
+
+#signin-logo, #cart { width: 44px; height: 44px; border-radius: 50%; }
+#signin-logo a, #cart a {
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  font-size: 20px; transition: color .35s, transform .35s;
+}
+#signin-logo i { font-weight: 400; }
+#signin-logo.is-active i { font-weight: 900; }
+#signin-logo.is-active a, #cart.is-active a,
+#signin-logo a:focus-visible, #cart a:focus-visible { color: #e8dccb; transform: scale(1.1); }
 
 /* ===== DROPDOWN ===== */
+.site-header .has-dropdown { position: relative; }
+/* dropdown baqi nav items ke upar aaye (warna peeche wale blurred items nazar aate hain) */
+.site-header li.has-dropdown { z-index: 20; }
+
 .site-header .dropdown-menu {
   position: absolute; top: 100%; left: 50%;
   transform: translate(-50%, 10px);
-  width: 240px;
+  width: 240px; margin-top: 0;
   display: flex; flex-direction: column; flex-wrap: nowrap;
   justify-content: flex-start; gap: 0;
   padding: 8px 0;
-  background: #4e3c3a; border-radius: 0 0 10px 10px;
+  background: #e8dccb; border-radius: 0 0 10px 10px;
+  border: 1px solid rgba(62,44,34,.15); border-top: 0;
   box-shadow: 0 8px 20px rgba(0,0,0,.35);
   opacity: 0; visibility: hidden;
   transition: opacity .25s, transform .25s, visibility .25s;
@@ -51,9 +152,12 @@ a { text-decoration: none; }
   opacity: 1; visibility: visible; transform: translate(-50%, 0);
 }
 .site-header .dropdown-menu li { width: 100%; text-align: left; }
-.site-header .dropdown-menu li a { padding: 11px 22px; white-space: nowrap; color: #dddddd; }
+.site-header .dropdown-menu li a {
+  display: block; padding: 11px 22px; white-space: nowrap; text-align: left;
+  font: 400 16px Fraunces, serif; color: #3e2c22;
+}
 .site-header .dropdown-menu li a::after { display: none; }
-.site-header .dropdown-menu li a:hover { background: #3a2c2a; color: var(--pink); }
+.site-header .dropdown-menu li a:hover { background: #8a7059; color: #e8dccb; }
 
 /* ===== PAGE HEADING ===== */
 .page-heading { text-align: center; padding: 38px 20px 25px; }
@@ -82,38 +186,188 @@ a { text-decoration: none; }
 .product p { font-size: 13px; line-height: 1.6; color: #666; margin: 0 2px 5px; }
 a.product { color: inherit; display: block; cursor: pointer; }
 
-/* JS ise hide/show karta hai */
 .hidden { display: none !important; }
 
 /* ===== FOOTER ===== */
-.edge { border: 0; height: 3px; background: var(--pink); }
-.site-footer { background: var(--brown); color: var(--white); padding: 55px 24px 25px; }
-.site-footer .wrap { max-width: 100%; margin: auto; }
-.cta { display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center; justify-content: space-between; padding-bottom: 40px; border-bottom: 1px solid #ffffff33; }
-.cta h2 { max-width: 620px; font-family: 'Fraunces', serif; font-size: clamp(28px, 4.5vw, 44px); line-height: 1.2; color: var(--white); }
-.cta h2 em { color: var(--pink); }
-.btn { display: inline-block; padding: 14px 28px; font-weight: bold; }
-.site-footer .btn { background: var(--pink); color: var(--brown); border-radius: 30px; }
-.site-footer .btn:hover { background: var(--rose); }
-.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 36px; padding: 45px 0; }
-.cols h3 { color: var(--pink); margin-bottom: 14px; font-family: 'Fraunces', serif; font-size: 20px; }
-.cols p { max-width: 300px; opacity: .9; }
-.cols ul { list-style: none; }
-.cols li { margin-bottom: 10px; }
-.cols a { color: var(--white); transition: .3s; }
-.cols a:hover { color: var(--pink); }
-.cols .logo { font-size: 24px; }
+body {
+      margin: 0;
+      font: 400 16px/1.6 'DM Sans', system-ui, sans-serif;
+      color: var(--plum);
+      background: #fff
+    }
 
-.news form { display: flex; gap: 8px; margin-top: 14px; }
-.news input { flex: 1; min-width: 0; padding: 12px 16px; border-radius: 25px; border: 1px solid var(--pink); background: transparent; color: var(--white); outline: none; }
-.news input::placeholder { color: #ffffffaa; }
-.news button { padding: 12px 18px; border: 0; border-radius: 25px; background: var(--pink); color: var(--brown); cursor: pointer; font-weight: bold; }
-.news button:hover { background: var(--rose); }
+    a {
+      color: inherit;
+      text-decoration: none
+    }
 
-.bottom { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; padding-top: 22px; border-top: 1px solid #ffffff33; font-size: 14px; }
-.bottom ul { display: flex; gap: 20px; list-style: none; }
-.bottom a { color: var(--white); }
-.bottom a:hover { color: var(--pink); }
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px
+    }
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0
+    }
+
+    .logo {
+      font: 400 38px Fraunces, serif;
+      letter-spacing: .04em
+    }
+
+    /* ===== Footer ===== */
+    .edge {
+      border: 0;
+      height: 3px;
+      margin: 0;
+      background: var(--plum)
+    }
+
+    .site-footer {
+      background: var(--plum);
+      color: var(--blush);
+      padding: 56px 24px 28px
+    }
+
+    .site-footer .wrap {
+      max-width: 1100px;
+      margin: auto
+    }
+
+    /* wavy underline on hover */
+    .wave-link {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 7px
+    }
+
+    .wave-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 8px;
+      width: 0;
+      transition: width .45s;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 4Q6 0 12 4T24 4' fill='none' stroke='%23f4d9d6' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x
+    }
+
+    .wave-link:hover::after,
+    .wave-link:focus-visible::after {
+      width: 100%
+    }
+
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px 40px;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 44px;
+      border-bottom: 1px solid #f4d9d633
+    }
+
+    .cta h2 {
+      margin: 0;
+      max-width: 620px;
+      font: 400 clamp(28px, 4.5vw, 44px)/1.15 Fraunces, serif
+    }
+
+    .cta h2 em {
+      color: var(--rose)
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--blush);
+      color: var(--plum);
+      padding: 14px 26px;
+      border-radius: 99px;
+      font-weight: 500;
+      transition: .3s
+    }
+
+    .btn:hover {
+      background: var(--rose);
+      transform: translateY(-2px)
+    }
+
+    .cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 36px;
+      padding: 44px 0
+    }
+
+    .cols h3 {
+      margin: 0 0 14px;
+      font: 400 20px Fraunces, serif;
+      color: var(--rose)
+    }
+
+    .cols p {
+      margin: 0;
+      max-width: 300px;
+      opacity: .85
+    }
+
+    .cols li {
+      margin-bottom: 8px
+    }
+
+    .news form {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px
+    }
+
+    .news input {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 16px;
+      border-radius: 99px;
+      border: 1px solid #f4d9d655;
+      background: transparent;
+      color: var(--blush);
+      font: inherit
+    }
+
+    .news input::placeholder {
+      color: #f4d9d699
+    }
+
+    .news input:focus {
+      outline: 2px solid var(--rose);
+      outline-offset: 2px
+    }
+
+    .news button {
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 99px;
+      background: var(--rose);
+      color: var(--plum);
+      font: 500 15px 'DM Sans', sans-serif;
+      cursor: pointer
+    }
+
+    .bottom {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      justify-content: space-between;
+      padding-top: 22px;
+      border-top: 1px solid #f4d9d633;
+      font-size: 14px;
+      opacity: .8
+    }
+
+    .bottom ul {
+      display: flex;
+      gap: 20px
+    }
 
 /* ===== WHATSAPP ===== */
 .whatsapp-float {
@@ -127,6 +381,10 @@ a.product { color: inherit; display: block; cursor: pointer; }
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 1000px) { .collection { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1100px) {
+  .site-header .inner { flex-wrap: wrap; justify-content: center; padding: 10px 0; }
+  .site-header ul { flex-wrap: wrap; justify-content: center; }
+}
 @media (max-width: 768px) {
   .site-header ul { gap: 15px; }
   .cta { flex-direction: column; align-items: flex-start; }
@@ -140,13 +398,15 @@ a.product { color: inherit; display: block; cursor: pointer; }
 <!-- ===== NAVBAR ===== -->
 <header class="site-header">
   <div class="inner">
-    <a class="logo" href="Home.html"><b>Interio Hub</b></a>
-    <nav aria-label="Main Navigation">
-      <ul>
-        <li><a href="./Home.html">Home</a></li>
+
+    <a class="logo" href="Home.html">Interio Hub</a>
+
+    <nav aria-label="Main">
+      <ul id="nav">
+        <li><a href="./Home.html" data-t="Home">Home</a></li>
 
         <li class="has-dropdown">
-          <a href="#all" data-cat="all">Products <i class="fa-solid fa-angle-down"></i></a>
+          <a href="#all" data-cat="all" data-t="Products">Products</a>
           <ul class="dropdown-menu">
             <li><a href="#cafe" data-cat="cafe">Cafe &amp; Restaurant</a></li>
             <li><a href="#commercial" data-cat="commercial">Commercial &amp; Display</a></li>
@@ -158,12 +418,30 @@ a.product { color: inherit; display: block; cursor: pointer; }
           </ul>
         </li>
 
-        <li><a href="../Qasim Shafiq/Services Page/services.html">Services</a></li>
-        <li><a href="../Qasim Shafiq/Project Page/OurProject.html">Projects</a></li>
-        <li><a href="./Aboutus.html">About Us</a></li>
-        <li><a href="./contact.html">Contact</a></li>
+        <li><a href="../Qasim Shafiq/Services Page/services.html" data-t="Services">Services</a></li>
+        <li><a href="../Qasim Shafiq/Project Page/OurProject.html" data-t="Projects">Projects</a></li>
+        <li><a href="./Aboutus.html" data-t="About Us">About Us</a></li>
+        <li><a href="./contact.html" data-t="Contact">Contact</a></li>
       </ul>
     </nav>
+
+    <div class="header-actions">
+      <form class="search-bar" onsubmit="return false;">
+        <input type="text" placeholder="Search designs..." aria-label="Search">
+        <button type="submit" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </form>
+
+      <div id="signin-logo">
+        <a href="#" aria-label="Sign in"><i class="fa-regular fa-user"></i></a>
+      </div>
+
+      <div id="cart">
+        <a href="#" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i></a>
+      </div>
+    </div>
+
   </div>
 </header>
 
@@ -264,62 +542,72 @@ a.product { color: inherit; display: block; cursor: pointer; }
 <hr class="edge">
 
 <!-- ===== FOOTER ===== -->
-<footer class="site-footer">
-  <div class="wrap">
+<hr class="edge">
+  <footer class="site-footer">
+    <div class="wrap">
 
-    <div class="cta">
-      <h2>Let's design a room you'll love <em>coming home to.</em></h2>
-      <a class="btn" href="contact.html">Book a Visit <i class="fa-solid fa-arrow-right"></i></a>
-    </div>
-
-    <div class="cols">
-      <div>
-        <a class="logo" href="Home.html">Interio Hub</a>
-        <p style="margin-top:12px;">Interior design for homes, offices and shops. We plan, style and build spaces that feel like you.</p>
+      <div class="cta">
+        <h2>Let’s design a room you’ll love <em>coming home to.</em></h2>
+        <a class="btn" href="#">Book a visit</a>
       </div>
 
-      <nav>
-        <h3>Explore</h3>
+      <div class="cols">
+        <div>
+          <a class="logo" href="#" style="font-size:30px">Interio Hub</a>
+          <p style="margin-top:12px">Interior design for homes, offices and shops. We plan, style and build spaces that
+            feel like you.</p>
+        </div>
+        <nav aria-label="Explore">
+          <h3>Explore</h3>
+          <ul>
+            <li><a class="wave-link" href="#">Projects</a></li>
+            <li><a class="wave-link" href="#">Services</a></li>
+            <li><a class="wave-link" href="#">Products</a></li>
+            <li><a class="wave-link" href="#">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Explore">
+          <h3>Help and Support</h3>
+          <ul>
+            <li><a class="wave-link" href="#">Installment Plan</a></li>
+            <li><a class="wave-link" href="#">Privacy Policy</a></li>
+            <li><a class="wave-link" href="#">Delivery Charges</a></li>
+            <li><a class="wave-link" href="#">Terms & Conditions </a></li>
+            <li><a class="wave-link" href="#">Terms of Services </a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h3>Visit or call</h3>
+          <ul>
+            <li>Your studio address here</li>
+            <li><a class="wave-link" href="mailto:hello@yourdomain.com">hello@yourdomain.com</a></li>
+            <li><a class="wave-link" href="tel:+920000000000">+92 000 0000000</a></li>
+            <li>Mon to Sat, 10am to 7pm</li>
+          </ul>
+        </div>
+        <div class="news">
+          <h3>Ideas in your inbox</h3>
+          <p>One short email a month with fresh room ideas.</p>
+          <form onsubmit="event.preventDefault()">
+            <input type="email" placeholder="Your email" aria-label="Email address" required>
+            <button type="submit">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="bottom">
+        <span>© 2026 Interio Hub. All rights reserved.</span>
         <ul>
-          <li><a href="../Qasim Shafiq/Project Page/OurProject.html">Projects</a></li>
-          <li><a href="../Qasim Shafiq/Services Page/services.html">Services</a></li>
-          <li><a href="#all" data-cat="all">Products</a></li>
-          <li><a href="./Aboutus.html">About Us</a></li>
-          <li><a href="./contact.html">Contact</a></li>
-        </ul>
-      </nav>
-
-      <div>
-        <h3>Visit or Call</h3>
-        <ul>
-          <li><i class="fa-solid fa-location-dot"></i> Karachi, Pakistan</li>
-          <li><i class="fa-solid fa-envelope"></i> <a href="mailto:hello@interiohub.com">hello@interiohub.com</a></li>
-          <li><i class="fa-solid fa-phone"></i> <a href="tel:+920000000000">+92 000 0000000</a></li>
-          <li><i class="fa-solid fa-clock"></i> Mon to Sat, 10am to 7pm</li>
+          <li><a class="wave-link" href="#">Instagram</a></li>
+          <li><a class="wave-link" href="#">Linkedin</a></li>
+          <li><a class="wave-link" href="#">Facebook</a></li>
         </ul>
       </div>
 
-      <div class="news">
-        <h3>Ideas in Your Inbox</h3>
-        <p>One short email a month with fresh room ideas.</p>
-        <form id="newsletterForm">
-          <input type="email" placeholder="Your email" aria-label="Email address" required>
-          <button type="submit">Join</button>
-        </form>
-      </div>
     </div>
-
-    <div class="bottom">
-      <span>© 2026 Interio Hub. All rights reserved.</span>
-      <ul>
-        <li><a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
-        <li><a href="#"><i class="fa-brands fa-linkedin"></i> LinkedIn</a></li>
-        <li><a href="#"><i class="fa-brands fa-facebook"></i> Facebook</a></li>
-      </ul>
-    </div>
-
-  </div>
-</footer>
+  </footer>
 
 <!-- WhatsApp -->
 <a href="https://wa.me" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
@@ -329,9 +617,9 @@ a.product { color: inherit; display: block; cursor: pointer; }
 </a>
 
 <script>
-  // Category ke naam aur description
+  // ===== CATEGORIES =====
   var categories = {
-    cafe:       { title: "Cafe & Restaurant",   desc: "Stylish furniture for cafes and restaurants." },
+    cafe:       { title: "Cafe & Restaurant",    desc: "Stylish furniture for cafes and restaurants." },
     commercial: { title: "Commercial & Display", desc: "Display and decor pieces for shops and showrooms." },
     custom:     { title: "Custom Furniture",     desc: "Made-to-order furniture designed around you." },
     home:       { title: "Home",                 desc: "Comfortable and elegant ideas for your home." },
@@ -347,10 +635,8 @@ a.product { color: inherit; display: block; cursor: pointer; }
   var backBtn      = document.getElementById("backBtn");
   var products     = document.querySelectorAll("#productList .product");
 
-  // Category dikhane ka function
   function showCategory(cat) {
     if (cat === "all" || !categories[cat]) {
-      // Main view: sirf category cards
       categoryList.classList.remove("hidden");
       productList.classList.add("hidden");
       backBtn.style.display = "none";
@@ -360,7 +646,6 @@ a.product { color: inherit; display: block; cursor: pointer; }
       return;
     }
 
-    // Category view: sirf us category ke products
     categoryList.classList.add("hidden");
     productList.classList.remove("hidden");
     backBtn.style.display = "inline-block";
@@ -379,7 +664,7 @@ a.product { color: inherit; display: block; cursor: pointer; }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  // Har link jisme data-cat hai, uspe click handle karo
+  // data-cat wale har link par click handle karo
   var links = document.querySelectorAll("[data-cat]");
   for (var i = 0; i < links.length; i++) {
     links[i].addEventListener("click", function (e) {
@@ -387,15 +672,14 @@ a.product { color: inherit; display: block; cursor: pointer; }
       var cat = this.getAttribute("data-cat");
       history.pushState(null, "", "#" + cat);
       showCategory(cat);
+      if (document.activeElement) document.activeElement.blur(); // dropdown band ho jaye
     });
   }
 
-  // Browser ka back/forward button
   window.addEventListener("popstate", function () {
     showCategory(location.hash.replace("#", "") || "all");
   });
 
-  // Page khulte hi URL ke hisaab se category dikhao (jaise Product.html#kitchen)
   showCategory(location.hash.replace("#", "") || "all");
 
   // Newsletter
@@ -404,6 +688,65 @@ a.product { color: inherit; display: block; cursor: pointer; }
     alert("Thank you for subscribing!");
     this.reset();
   });
+
+  // ===== NAVBAR EFFECT: one pill + one fade shared by nav links, sign in and cart =====
+  const header = document.querySelector('.site-header');
+  const inner  = header.querySelector('.inner');
+  const search = header.querySelector('.search-bar');
+  // '#nav > li' => sirf upar wale items, dropdown ke andar wale nahi
+  const items  = [...header.querySelectorAll('#nav > li, #signin-logo, #cart')];
+
+  const pill = document.createElement('i');
+  pill.className = 'pill';
+  inner.prepend(pill);
+
+  items.forEach(el => el.classList.add('fx'));
+
+  const place = (r, b) => {
+    pill.style.width  = r.width + 'px';
+    pill.style.height = r.height + 'px';
+    pill.style.transform = 'translate(' + (r.left - b.left) + 'px,' + (r.top - b.top) + 'px)';
+  };
+
+  const moveTo = el => {
+    // pill ko sirf link ke size ka rakho (dropdown li ki height na le)
+    const target = el.querySelector(':scope > a') || el;
+    const r = target.getBoundingClientRect();
+    const b = inner.getBoundingClientRect();
+    if (pill.style.opacity !== '1') {
+      pill.style.transition = 'none';
+      place(r, b);
+      pill.offsetWidth; // force reflow
+      pill.style.transition = '';
+    } else {
+      place(r, b);
+    }
+    pill.style.opacity = 1;
+  };
+
+  const activate = el => {
+    items.forEach(i => i.classList.toggle('is-active', i === el));
+    header.classList.add('fx-on');
+    moveTo(el);
+  };
+  const clear = () => {
+    items.forEach(i => i.classList.remove('is-active'));
+    header.classList.remove('fx-on');
+    pill.style.opacity = 0;
+  };
+
+  items.forEach(el => {
+    el.addEventListener('mouseenter', () => activate(el));
+    el.addEventListener('focusin', () => activate(el));
+  });
+  inner.addEventListener('mouseleave', clear);
+  inner.addEventListener('focusout', e => {
+    if (!inner.contains(e.relatedTarget)) clear();
+  });
+
+  // search bar: pill nahi, bas items dim/blur hote hain
+  search.addEventListener('mouseenter', () => { clear(); header.classList.add('search-on'); });
+  search.addEventListener('mouseleave', () => header.classList.remove('search-on'));
 </script>
 
 </body>

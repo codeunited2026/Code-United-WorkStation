@@ -5,185 +5,67 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Our services | Interio Hub</title>
-    <style>
-        /* Theme: Steel and Ice. Swap the :root colours for any theme from the earlier list. */
-        :root {
-            --bg: #14181C;
-            --surface: #1F252B;
-            --text: #ECF1F5;
-            --muted: #9AA6B0;
-            --border: #303A43;
-            --accent: #7FD1E8;
-            --on-accent: #14181C
-        }
-
-        * {
-            box-sizing: border-box
-        }
-
-        body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--text);
-            font: 1rem/1.6 system-ui, "Segoe UI", sans-serif
-        }
-
-        h1,
-        h2,
-        h3 {
-            font-family: Georgia, serif;
-            font-weight: 400;
-            line-height: 1.15;
-            margin: 0 0 .4em
-        }
-
-        h3 {
-            font-size: 1.25rem
-        }
-
-        p {
-            margin: 0 0 1em
-        }
-
-        a {
-            color: inherit
-        }
-
-        .wrap {
-            width: min(1120px, 92%);
-            margin: auto
-        }
-
-        .muted {
-            color: var(--muted)
-        }
-
-        .top {
-            border-bottom: 1px solid var(--border);
-            padding: 1rem 0
-        }
-
-        .top .wrap {
-            display: flex;
-            justify-content: space-between;
-            align-items: center
-        }
-
-        .top b {
-            font-family: Georgia, serif;
-            font-size: 1.4rem;
-            font-weight: 400
-        }
-
-        .top a {
-            text-decoration: none;
-            color: var(--muted)
-        }
-
-        .page-head {
-            padding: 3.5rem 0 2rem
-        }
-
-        .page-head h1 {
-            font-size: clamp(2.2rem, 5vw, 3.6rem)
-        }
-
-        .ph {
-            background: var(--border);
-            display: grid;
-            place-items: center;
-            color: var(--muted);
-            font-size: .85rem
-        }
-
-        .btn {
-            display: inline-block;
-            background: var(--accent);
-            color: var(--on-accent);
-            padding: .6rem 1.2rem;
-            border-radius: 4px;
-            text-decoration: none;
-            font: inherit;
-            font-weight: 600;
-            border: 0;
-            cursor: pointer
-        }
-
-        :focus-visible {
-            outline: 3px solid var(--accent);
-            outline-offset: 3px
-        }
-
-        main {
-            padding-bottom: 4rem
-        }
-
-        @media(prefers-reduced-motion:reduce) {
-            * {
-                transition: none !important;
-                scroll-behavior: auto !important
-            }
-        }
-
-        /* ---- Template-specific CSS ---- */
-        .tabs {
-            display: grid;
-            grid-template-columns: 340px 1fr;
-            gap: 2rem
-        }
-
-        .list {
-            display: flex;
-            flex-direction: column;
-            border-left: 2px solid var(--border)
-        }
-
-        .list button {
-            background: none;
-            border: 0;
-            color: var(--muted);
-            text-align: left;
-            padding: .7rem 1rem;
-            font: inherit;
-            cursor: pointer;
-            margin-left: -2px;
-            border-left: 2px solid transparent
-        }
-
-        .list button[aria-selected="true"] {
-            color: var(--text);
-            border-color: var(--accent);
-            background: var(--surface)
-        }
-
-        .panel {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 1.5rem
-        }
-
-        .panel .ph {
-            display: block;
-            width: 100%;
-            aspect-ratio: 16/8;
-            object-fit: cover;
-            border-radius: 4px;
-            margin-bottom: 1.2rem;
-            background: var(--border)
-        }
-
-        @media(max-width:800px) {
-            .tabs {
-                grid-template-columns: 1fr
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="services.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fraunces:wght@300..700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
-    <header class="top">
-        <div class="wrap"><b>Interio Hub</b><a href="#">Home</a></div>
+    <!-- ===== NAVBAR ===== -->
+    <header class="site-header">
+        <div class="inner">
+
+            <a class="logo" href="Home.html">Interio Hub</a>
+
+            <nav aria-label="Main">
+                <ul id="nav">
+                    <li><a href="/Rayyansiddiqui/Home.html" data-t="Home">Home</a></li>
+
+                    <li class="has-dropdown">
+                        <a href="/Rayyansiddiqui/ProductsCategories.html" data-cat="all" data-t="Products">Products</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#cafe" data-cat="cafe">Cafe &amp; Restaurant</a></li>
+                            <li><a href="#commercial" data-cat="commercial">Commercial &amp; Display</a></li>
+                            <li><a href="#custom" data-cat="custom">Custom Furniture</a></li>
+                            <li><a href="#home" data-cat="home">Home</a></li>
+                            <li><a href="#kitchen" data-cat="kitchen">Kitchen</a></li>
+                            <li><a href="#office" data-cat="office">Office</a></li>
+                            <li><a href="#school" data-cat="school">School</a></li>
+                        </ul>
+                    </li>
+
+                    <li><a href="../Services Page/newservice.html" data-t="Services">Services</a></li>
+                    <li><a href="./OurProject.html" data-t="Projects">Projects</a></li>
+                    <li><a href="/Rayyansiddiqui/Aboutus.html" data-t="About Us">About Us</a></li>
+                    <li><a href="/Rayyansiddiqui/contact.html" data-t="Contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <form class="search-bar" onsubmit="return false;">
+                    <input type="text" placeholder="Search designs..." aria-label="Search">
+                    <button type="submit" aria-label="Search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </form>
+
+                <div id="signin-logo">
+                    <a href="../Rania Farooq/furniture images/signup.html" aria-label="Sign in"><i
+                            class="fa-regular fa-user"></i></a>
+                </div>
+
+                <div id="cart">
+                    <a href="#" aria-label="Cart" id="cartLink"><i class="fa-solid fa-cart-shopping"></i><span
+                            id="cartCount">0</span></a>
+                </div>
+            </div>
+
+        </div>
     </header>
     <main>
         <div class="wrap">
@@ -202,8 +84,10 @@
                         racks</button><button role="tab" data-i="8">Custom furniture manufacturing</button><button
                         role="tab" data-i="9">Civil, electrical, plumbing and mechanical works</button><button
                         role="tab" data-i="10">Pre-engineered and infrastructure works</button></div>
+
                 <div class="panel"><video class="ph" id="pv" autoplay muted loop playsinline preload="metadata"
                         aria-hidden="true"></video>
+
                     <p id="perr" class="muted" hidden></p>
                     <h2 id="pt"></h2>
                     <p class="muted" id="pd"></p><a class="btn" href="#">Enquire</a>
@@ -211,8 +95,717 @@
             </div>
         </div>
     </main>
-    <script>
-        const S = [["Custom office furniture design and manufacturing", "Desks, workstations, storage and meeting tables built for your layout.", "commerical.mp4"], ["Restaurant furniture and interior work", "Seating, counters and fit-outs that hold up to daily service.", "commerical.mp4"], ["Home kitchen design and installation", "Cabinets, worktops and appliances planned and fitted by our team.", "kitchen.mp4"], ["Bedroom furniture and wardrobe manufacturing", "Beds, wardrobes and storage made to the size of your room.", "bedroom.mp4"], ["Interior design and space planning", "Layouts, materials and colour schemes for homes and businesses.", "hero.mp4"], ["Office interior solutions", "Partitions, ceilings, flooring and furniture for a complete workspace.", "commerical.mp4"], ["Furniture repair and modification", "Restore, resize or restyle furniture you already own.", "residental.mp4"], ["Display counters and commercial racks", "Shop counters, shelving and display units for retail.", "commerical.mp4"], ["Custom furniture manufacturing", "Any piece, in the material and finish you choose.", "hero.mp4"], ["Civil, electrical, plumbing and mechanical works", "Supporting works handled alongside your interior project.", "commerical.mp4"], ["Pre-engineered and infrastructure works", "Structures and infrastructure for larger commercial sites.", "residental.mp4"]];
+    <!-- ===== FOOTER ===== -->
+  <hr class="edge">
+  <footer class="site-footer">
+    <div class="wrap">
+
+      <div class="cta">
+        <h2>Let’s design a room you’ll love <em>coming home to.</em></h2>
+        <a class="btn" href="#">Book a visit</a>
+      </div>
+
+      <div class="cols">
+        <div>
+          <a class="logo" href="#" style="font-size:30px">Interio Hub</a>
+          <p style="margin-top:12px">Interior design for homes, offices and shops. We plan, style and build spaces that
+            feel like you.</p>
+        </div>
+        <nav aria-label="Explore">
+          <h3>Explore</h3>
+          <ul>
+            <li><a class="wave-link" href="#">Projects</a></li>
+            <li><a class="wave-link" href="#">Services</a></li>
+            <li><a class="wave-link" href="#">Products</a></li>
+            <li><a class="wave-link" href="#">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Explore">
+          <h3>Help and Support</h3>
+          <ul>
+            <li><a class="wave-link" href="#">Installment Plan</a></li>
+            <li><a class="wave-link" href="#">Privacy Policy</a></li>
+            <li><a class="wave-link" href="#">Delivery Charges</a></li>
+            <li><a class="wave-link" href="#">Terms & Conditions </a></li>
+            <li><a class="wave-link" href="#">Terms of Services </a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h3>Visit or call</h3>
+          <ul>
+            <li>Your studio address here</li>
+            <li><a class="wave-link" href="mailto:hello@yourdomain.com">hello@yourdomain.com</a></li>
+            <li><a class="wave-link" href="tel:+920000000000">+92 000 0000000</a></li>
+            <li>Mon to Sat, 10am to 7pm</li>
+          </ul>
+        </div>
+        <div class="news">
+          <h3>Ideas in your inbox</h3>
+          <p>One short email a month with fresh room ideas.</p>
+          <form onsubmit="event.preventDefault()">
+            <input type="email" placeholder="Your email" aria-label="Email address" required>
+            <button type="submit">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="bottom">
+        <span>© 2026 Interio Hub. All rights reserved.</span>
+        <ul>
+          <li><a class="wave-link" href="#">Instagram</a></li>
+          <li><a class="wave-link" href="#">Linkedin</a></li>
+          <li><a class="wave-link" href="#">Facebook</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- WhatsApp -->
+  <a href="https://wa.me" class="whatsapp-float" target="_blank" rel="noopener noreferrer"
+    aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 32 32" width="32" height="32" fill="currentColor">
+      <path
+        d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16.004c0 2.353.615 4.651 1.783 6.678L2.667 29.333l6.819-1.788a13.28 13.28 0 0 0 6.518 1.708h.006c7.363 0 13.337-5.973 13.337-13.337 0-3.563-1.388-6.913-3.908-9.433a13.253 13.253 0 0 0-9.435-3.816zm0 24.334h-.005a11.06 11.06 0 0 1-5.637-1.544l-.404-.24-4.189 1.099 1.118-4.084-.263-.419a11.045 11.045 0 0 1-1.693-5.897c0-6.113 4.974-11.087 11.091-11.087 2.962 0 5.746 1.154 7.839 3.249a11.015 11.015 0 0 1 3.245 7.842c0 6.114-4.974 11.081-11.082 11.081zm6.082-8.303c-.333-.167-1.972-.973-2.278-1.084-.305-.111-.528-.167-.75.167-.222.333-.861 1.084-1.055 1.306-.195.222-.389.25-.722.083-.333-.167-1.407-.519-2.681-1.655-.991-.884-1.66-1.976-1.855-2.309-.194-.333-.021-.513.146-.679.15-.149.333-.389.5-.583.167-.195.222-.333.333-.556.111-.222.056-.417-.028-.583-.083-.167-.75-1.806-1.028-2.473-.271-.65-.546-.562-.75-.572l-.639-.011c-.222 0-.583.083-.889.417-.305.333-1.167 1.139-1.167 2.778s1.195 3.223 1.361 3.445c.167.222 2.351 3.59 5.696 5.034.796.344 1.417.549 1.901.703.799.254 1.526.218 2.101.132.641-.096 1.972-.806 2.25-1.584.278-.778.278-1.445.195-1.584-.083-.139-.306-.222-.639-.389z" />
+    </svg>
+  </a>
+
+  <script>
+     
+    document.addEventListener("DOMContentLoaded", function () {
+
+      // =====================================
+      // 1. CATEGORIES
+      // =====================================
+
+      var categories = {
+        cafe: {
+          title: "Cafe & Restaurant",
+          desc: "Stylish furniture for cafes and restaurants."
+        },
+        commercial: {
+          title: "Commercial & Display",
+          desc: "Display and decor pieces for shops and showrooms."
+        },
+        custom: {
+          title: "Custom Furniture",
+          desc: "Made-to-order furniture designed around you."
+        },
+        home: {
+          title: "Home",
+          desc: "Comfortable and elegant ideas for your home."
+        },
+        kitchen: {
+          title: "Kitchen",
+          desc: "Modern and functional kitchen designs."
+        },
+        office: {
+          title: "Office",
+          desc: "Productive and professional workspaces."
+        },
+        school: {
+          title: "School",
+          desc: "Durable furniture for classrooms and students."
+        }
+      };
+
+
+      // =====================================
+      // 2. HTML ELEMENTS
+      // =====================================
+
+      var categoryList = document.getElementById("categoryList");
+      var productList = document.getElementById("productList");
+      var pageTitle = document.getElementById("pageTitle");
+      var pageDesc = document.getElementById("pageDesc");
+      var backBtn = document.getElementById("backBtn");
+
+      var products = productList
+        ? productList.querySelectorAll(".product")
+        : [];
+
+      var cartCount = document.getElementById("cartCount");
+      var cartLink = document.getElementById("cartLink");
+
+
+      // =====================================
+      // 3. ADD TO CART
+      // =====================================
+
+      var cartItems = [];
+
+      if (productList) {
+
+        productList.addEventListener("click", function (e) {
+
+          var button = e.target.closest(".add-cart-btn");
+
+          if (!button) return;
+
+          var card = button.closest(".product");
+
+          if (!card) return;
+
+          var productName = card.querySelector("h3")
+            ? card.querySelector("h3").textContent.trim()
+            : "Unnamed Product";
+
+          cartItems.push(productName);
+
+          if (cartCount) {
+            cartCount.textContent = cartItems.length;
+          }
+
+          button.innerHTML =
+            '<i class="fa-solid fa-check"></i> Added to Cart';
+
+          button.classList.add("added");
+
+          window.setTimeout(function () {
+
+            button.innerHTML =
+              '<i class="fa-solid fa-cart-plus"></i> Add to Cart';
+
+            button.classList.remove("added");
+
+          }, 1200);
+
+        });
+
+      }
+
+
+      // =====================================
+      // 4. CART SUMMARY
+      // =====================================
+
+      if (cartLink) {
+
+        cartLink.addEventListener("click", function (e) {
+
+          e.preventDefault();
+
+          if (cartItems.length === 0) {
+
+            alert("Your cart is empty. Add some products first!");
+
+            return;
+          }
+
+          var summary = cartItems.map(function (name, index) {
+
+            return (index + 1) + ". " + name;
+
+          }).join("\n");
+
+          alert(
+            "YOUR CART (" + cartItems.length + " items)\n\n" +
+            summary
+          );
+
+        });
+
+      }
+
+
+      // =====================================
+      // 5. CATEGORY FILTER
+      // =====================================
+
+      function showCategory(cat) {
+
+        if (
+          cat === "all" ||
+          !categories[cat]
+        ) {
+
+          if (categoryList) {
+            categoryList.classList.remove("hidden");
+          }
+
+          if (productList) {
+            productList.classList.add("hidden");
+          }
+
+          if (backBtn) {
+            backBtn.style.display = "none";
+          }
+
+          if (pageTitle) {
+            pageTitle.innerHTML = "Our <span>Products</span>";
+          }
+
+          if (pageDesc) {
+            pageDesc.textContent =
+              "Explore our furniture and interior design collection.";
+          }
+
+          document.title = "Products - Interio Hub";
+
+          return;
+        }
+
+
+        if (categoryList) {
+          categoryList.classList.add("hidden");
+        }
+
+        if (productList) {
+          productList.classList.remove("hidden");
+        }
+
+        if (backBtn) {
+          backBtn.style.display = "inline-block";
+        }
+
+
+        // Show selected category products
+
+        for (var i = 0; i < products.length; i++) {
+
+          var productCategory =
+            products[i].getAttribute("data-category");
+
+          if (productCategory === cat) {
+
+            products[i].classList.remove("hidden");
+
+          } else {
+
+            products[i].classList.add("hidden");
+
+          }
+
+        }
+
+
+        if (pageTitle) {
+
+          pageTitle.innerHTML =
+            "<span>" + categories[cat].title + "</span> Collection";
+
+        }
+
+        if (pageDesc) {
+
+          pageDesc.textContent = categories[cat].desc;
+
+        }
+
+        document.title =
+          categories[cat].title + " - Interio Hub";
+
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+
+      }
+
+
+      // =====================================
+      // 6. CATEGORY LINKS
+      // =====================================
+
+      var links = document.querySelectorAll("[data-cat]");
+
+      links.forEach(function (link) {
+
+        link.addEventListener("click", function (e) {
+
+          e.preventDefault();
+
+          var cat = this.getAttribute("data-cat");
+
+          if (!categories[cat] && cat !== "all") return;
+
+          history.pushState(null, "", "#" + cat);
+
+          showCategory(cat);
+
+          // Close dropdown / remove focus
+
+          if (document.activeElement) {
+            document.activeElement.blur();
+          }
+
+        });
+
+      });
+
+
+      // =====================================
+      // 7. BACK BUTTON
+      // =====================================
+
+      if (backBtn) {
+
+        backBtn.addEventListener("click", function (e) {
+
+          e.preventDefault();
+
+          history.pushState(null, "", "#all");
+
+          showCategory("all");
+
+        });
+
+      }
+
+
+      // =====================================
+      // 8. BROWSER BACK / FORWARD
+      // =====================================
+
+      window.addEventListener("popstate", function () {
+
+        var cat = location.hash.replace("#", "") || "all";
+
+        showCategory(cat);
+
+      });
+
+
+      // Load category from URL
+
+      showCategory(location.hash.replace("#", "") || "all");
+
+
+      // =====================================
+      // 9. NEWSLETTER
+      // =====================================
+
+      var newsletterForm =
+        document.getElementById("newsletterForm");
+
+      if (newsletterForm) {
+
+        newsletterForm.addEventListener("submit", function (e) {
+
+          e.preventDefault();
+
+          alert("Thank you for subscribing!");
+
+          this.reset();
+
+        });
+
+      }
+
+
+      // =====================================
+      // 10. NAVBAR HOVER ANIMATION
+      // =====================================
+
+      var header = document.querySelector(".site-header");
+
+      if (header) {
+
+        var inner = header.querySelector(".inner");
+        var search = header.querySelector(".search-bar");
+
+        if (inner) {
+
+          // Main navbar items only
+
+          var items = Array.from(
+            header.querySelectorAll(
+              "#nav > li, #signin-logo, #cart"
+            )
+          );
+
+          // Create moving pill
+
+          var pill = document.createElement("i");
+
+          pill.className = "pill";
+
+          inner.prepend(pill);
+
+
+          // Add animation class
+
+          items.forEach(function (el) {
+
+            el.classList.add("fx");
+
+          });
+
+
+          // Position pill
+
+          function place(r, b) {
+
+            pill.style.width = r.width + "px";
+
+            pill.style.height = r.height + "px";
+
+            pill.style.transform =
+              "translate(" +
+              (r.left - b.left) + "px," +
+              (r.top - b.top) + "px)";
+
+          }
+
+
+          // Move pill to hovered item
+
+          function moveTo(el) {
+
+            var target =
+              el.querySelector(":scope > a") || el;
+
+            var r = target.getBoundingClientRect();
+
+            var b = inner.getBoundingClientRect();
+
+            if (pill.style.opacity !== "1") {
+
+              pill.style.transition = "none";
+
+              place(r, b);
+
+              pill.offsetWidth;
+
+              pill.style.transition = "";
+
+            } else {
+
+              place(r, b);
+
+            }
+
+            pill.style.opacity = "1";
+
+          }
+
+
+          // Activate navbar item
+
+          function activate(el) {
+
+            items.forEach(function (item) {
+
+              item.classList.toggle(
+                "is-active",
+                item === el
+              );
+
+            });
+
+            header.classList.add("fx-on");
+
+            moveTo(el);
+
+          }
+
+
+          // Clear navbar effect
+
+          function clear() {
+
+            items.forEach(function (item) {
+
+              item.classList.remove("is-active");
+
+            });
+
+            header.classList.remove("fx-on");
+
+            pill.style.opacity = "0";
+
+          }
+
+
+          // Hover and focus events
+
+          items.forEach(function (el) {
+
+            el.addEventListener("mouseenter", function () {
+
+              activate(el);
+
+            });
+
+            el.addEventListener("focusin", function () {
+
+              activate(el);
+
+            });
+
+          });
+
+
+          inner.addEventListener("mouseleave", clear);
+
+          inner.addEventListener("focusout", function (e) {
+
+            if (!inner.contains(e.relatedTarget)) {
+
+              clear();
+
+            }
+
+          });
+
+
+          // =====================================
+          // 11. SEARCH BAR EFFECT
+          // =====================================
+
+          if (search) {
+
+            search.addEventListener("mouseenter", function () {
+
+              clear();
+
+              header.classList.add("search-on");
+
+            });
+
+            search.addEventListener("mouseleave", function () {
+
+              header.classList.remove("search-on");
+
+            });
+
+          }
+
+        }
+
+      }
+
+    });
+  
+    
+  (function () {
+      /* one pill + one fade shared by the nav links, sign in and cart */
+      const header = document.querySelector('.site-header');
+      if (!header) return;
+      const inner = header.querySelector('.inner');
+      const search = header.querySelector('.search-bar');
+      const items = [...header.querySelectorAll('#nav li, #signin-logo, #cart')];
+
+      const pill = document.createElement('i');
+      pill.className = 'pill';
+      inner.prepend(pill);
+
+      items.forEach(el => el.classList.add('fx'));
+
+      const moveTo = el => {
+        const r = el.getBoundingClientRect();
+        const b = inner.getBoundingClientRect();
+        /* if the pill is hidden, jump straight to the item instead of sliding in from the corner */
+        if (pill.style.opacity !== '1') {
+          pill.style.transition = 'none';
+          place(r, b);
+          pill.offsetWidth; /* force reflow */
+          pill.style.transition = '';
+        } else {
+          place(r, b);
+        }
+        pill.style.opacity = 1;
+      };
+      const place = (r, b) => {
+        pill.style.width = r.width + 'px';
+        pill.style.height = r.height + 'px';
+        pill.style.transform = 'translate(' + (r.left - b.left) + 'px,' + (r.top - b.top) + 'px)';
+      };
+
+      const activate = el => {
+        items.forEach(i => i.classList.toggle('is-active', i === el));
+        header.classList.add('fx-on');
+        moveTo(el);
+      };
+      const clear = () => {
+        items.forEach(i => i.classList.remove('is-active'));
+        header.classList.remove('fx-on');
+        pill.style.opacity = 0;
+      };
+
+      items.forEach(el => {
+        el.addEventListener('mouseenter', () => activate(el));
+        el.addEventListener('focusin', () => activate(el));
+      });
+      inner.addEventListener('mouseleave', clear);
+      inner.addEventListener('focusout', e => {
+        if (!inner.contains(e.relatedTarget)) clear();
+      });
+
+      /* search bar: no pill, it just dims and blurs the items while hovered */
+      if (search) {
+        search.addEventListener('mouseenter', () => { clear(); header.classList.add('search-on'); });
+        search.addEventListener('mouseleave', () => header.classList.remove('search-on'));
+      }
+    
+  })();
+
+document.querySelectorAll('.filter-section').forEach(function (bar) {
+  var btns = Array.prototype.slice.call(bar.querySelectorAll('.filter-btn'));
+  if (!btns.length) return;
+  bar.classList.add('js-ready');
+
+  var pill = document.createElement('span');
+  pill.className = 'f-pill';
+  bar.insertBefore(pill, bar.firstChild);
+
+  // the hidden bold copy reads its text from data-t
+  btns.forEach(function (b) { b.setAttribute('data-t', b.textContent.trim()); });
+
+  var selected = bar.querySelector('.filter-btn.active');
+
+  function movePill(el) {
+    var firstShow = pill.style.opacity !== '1';
+    if (firstShow) pill.classList.add('no-anim');   // appear in place instead of sliding from the corner
+    pill.style.width = el.offsetWidth + 'px';
+    pill.style.height = el.offsetHeight + 'px';
+    pill.style.transform = 'translate(' + el.offsetLeft + 'px,' + el.offsetTop + 'px)';
+    pill.style.opacity = '1';
+    if (firstShow) {
+      void pill.offsetWidth;                        // force reflow
+      pill.classList.remove('no-anim');
+    }
+  }
+
+  function activate(el) {
+    btns.forEach(function (b) { b.classList.toggle('is-active', b === el); });
+    bar.classList.add('fx-on');
+    movePill(el);
+  }
+
+  function rest() {
+    bar.classList.remove('fx-on');
+    btns.forEach(function (b) { b.classList.toggle('is-active', b === selected); });
+    if (selected) movePill(selected);
+    else pill.style.opacity = '0';
+  }
+
+  btns.forEach(function (b) {
+    b.addEventListener('mouseenter', function () { activate(b); });
+    b.addEventListener('focus', function () { activate(b); });
+    b.addEventListener('click', function () {
+      btns.forEach(function (x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      selected = b;
+    });
+  });
+
+  bar.addEventListener('mouseleave', rest);
+  bar.addEventListener('focusout', function () {
+    setTimeout(function () { if (!bar.contains(document.activeElement)) rest(); }, 0);
+  });
+
+  window.addEventListener('resize', rest);
+  window.addEventListener('load', rest);   // after fonts load, so the pill is sized correctly
+  rest();
+});
+        const S = [["Custom office furniture design and manufacturing", "Desks, workstations, storage and meeting tables built for your layout.", "commerical.mp4"], ["Restaurant furniture and interior work", "Seating, counters and fit-outs that hold up to daily service.", "commerical.mp4"], ["Home kitchen design and installation", "Cabinets, worktops and appliances planned and fitted by our team.", "kitchen.mp4"], ["Bedroom furniture and wardrobe manufacturing", "Beds, wardrobes and storage made to the size of your room.", "bedroom.mp4"], ["Interior design and space planning", "Layouts, materials and colour schemes for homes and businesses.", "hero.mp4"], ["Office interior solutions", "Partitions, ceilings, flooring and furniture for a complete workspace.", "commerical.mp4"], ["Furniture repair and modification", "Restore, resize or restyle furniture you already own.", "residental.mp4"], 
+        ["Display counters and commercial racks", "Shop counters, shelving and display units for retail.", "commerical.mp4"],
+        ["Custom furniture manufacturing", "Any piece, in the material and finish you choose.", "hero.mp4"], 
+        ["Civil, electrical, plumbing and mechanical works", "Supporting works handled alongside your interior project.", "commerical.mp4"], 
+        ["Pre-engineered and infrastructure works", "Structures and infrastructure for larger commercial sites.", "residental.mp4"]];
         const bs = document.querySelectorAll('.list button');
         const FOLDERS = ['videos/', 'videos/videos/', '']; let fi = 0, cur = '';
         const pv = document.getElementById('pv'), pe = document.getElementById('perr');

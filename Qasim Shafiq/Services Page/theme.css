@@ -550,7 +550,7 @@ body:has(#f-furniture:checked) label[for=f-furniture] {
 }
 
 .panel {
-  background: var(--surface);
+  /* background: var(--surface); */
   border-color: var(--border);
 }
 
@@ -565,7 +565,11 @@ body:has(#f-furniture:checked) label[for=f-furniture] {
 
 .panel .btn {
   background: var(--cta);
-  color: var(--sand);
+    color: var(--sand);
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
 }
 
 .panel .btn:hover {
